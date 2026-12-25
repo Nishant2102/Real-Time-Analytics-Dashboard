@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real-time analytics</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><main><header><small>LOCAL DEMO / SYNTHETIC EVENTS</small><h1>Request monitor</h1>
+<p>Follow the last 60 seconds of simulated API traffic. Switch the load to see how failures affect response times.</p></header>
+<div class="row"><select aria-label="Load" id="mode"><option>Normal</option><option>Peak</option></select>
+<button id="toggle">Pause</button><button class="secondary" id="export">Export CSV</button></div>
+<section class="grid"><div>Requests<strong id="count"></strong></div><div>Error rate<strong id="rate"></strong></div><div>p95 latency<strong id="latency"></strong></div></section>
+<section><h2>Requests per second</h2><p id="peak"></p><svg viewBox="0 0 600 160" role="img" aria-label="Request volume over time"><polyline fill="none" stroke="#117966" stroke-width="3"/></svg>
+<div style="display:flex;justify-content:space-between"><span>Older</span><span>Latest</span></div></section></main></body></html>
