@@ -1,11 +1,9 @@
-# Real-time analytics dashboard
+# Request monitor
 
-A dependency-free browser demo of a rolling API traffic dashboard. It generates **synthetic** requests once per active second. No production telemetry is collected.
+Switch the load from **Normal** to **Peak** and watch the response times. The page generates fake API requests once a second, so you can try it without running a backend.
 
-## Try it
+Open `index.html` in a browser. The chart shows request volume over the last 60 active seconds. Pause the stream to inspect a particular window or download the requests as a CSV.
 
-Open index.html, or run `python3 -m http.server 8000` in this directory and visit http://localhost:8000. Switch from Normal to Peak, pause collection and export the current window to CSV.
+The p95 figure uses the individual response times in that window. Sort them from fastest to slowest and take the value at position `ceil(0.95 × count)`, counting from one.
 
-The last 60 samples supply the request total, error percentage and nearest-rank 95th percentile across individual response times. The chart shows requests per second. Pausing freezes the window. Reloading clears it.
-
-Run `node --test test.js` with Node 20+ for a lightweight offline behavior check.
+Run `node --test test.js` with Node 20 or newer to check the window, pause button and CSV export.
